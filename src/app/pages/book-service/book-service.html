@@ -1,0 +1,281 @@
+<div class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>Book a Service</h1>
+      <p>Fill in the details below to schedule your service appointment</p>
+    </div>
+  </section>
+
+  <div class="container booking-container">
+    @if (bookingSuccess()) {
+      <!-- Success State -->
+      <div class="success-card card animate-fade-in-up">
+        <div class="success-icon">✅</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Your service has been booked successfully. Our professional will reach you at the scheduled time.</p>
+        <div class="success-details">
+          @if (provider(); as p) {
+            <div class="detail-row">
+              <span class="detail-label">Provider:</span>
+              <span>{{ p.name }}</span>
+            </div>
+          }
+          <div class="detail-row">
+            <span class="detail-label">Service:</span>
+            <span>{{ bookingForm.value.serviceType }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Date:</span>
+            <span>{{ bookingForm.value.preferredDate }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Time:</span>
+            <span>{{ bookingForm.value.preferredTime }}</span>
+          </div>
+        </div>
+        <div class="success-actions">
+          <a routerLink="/my-bookings" class="btn btn-primary">View My Bookings</a>
+          <button class="btn btn-secondary" (click)="bookAnother()">Book Another Service</button>
+        </div>
+      </div>
+    } @else {
+      <!-- Booking Form -->
+      <div class="booking-layout">
+        <!-- Provider Info Sidebar -->
+        @if (provider(); as p) {
+          <aside class="provider-sidebar card">
+            <img [src]="p.image" [alt]="p.name" class="sidebar-image" />
+            <h3>{{ p.name }}</h3>
+            <span class="badge badge-primary">{{ p.categoryName }}</span>
+            <div class="sidebar-meta">
+              <span>⭐ {{ p.rating }} ({{ p.reviewsCount }} reviews)</span>
+              <span>📍 {{ p.location }}</span>
+              <span>💼 {{ p.experience }} yrs experience</span>
+            </div>
+          </aside>
+        }
+
+        <!-- Form -->
+        <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="booking-form card" novalidate>
+          <h3>📝 Booking Details</h3>
+
+          <div class="form-row">
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Enter your full name"
+              />
+              @if (f['fullName'].touched && f['fullName'].errors) {
+                <div class="error-message">
+                  @if (f['fullName'].errors['required']) {
+                    ⚠️ Full name is required
+                  } @else if (f['fullName'].errors['minlength']) {
+                    ⚠️ Name must be at least 3 characters
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                formControlName="email"
+                placeholder="your.email@example.com"
+              />
+              @if (f['email'].touched && f['email'].errors) {
+                <div class="error-message">
+                  @if (f['email'].errors['required']) {
+                    ⚠️ Email is required
+                  } @else if (f['email'].errors['email']) {
+                    ⚠️ Please enter a valid email address
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="form-row">
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                class="form-control"
+                formControlName="phone"
+                placeholder="9876543210"
+              />
+              @if (f['phone'].touched && f['phone'].errors) {
+                <div class="error-message">
+                  @if (f['phone'].errors['required']) {
+                    ⚠️ Phone number is required
+                  } @else if (f['phone'].errors['pattern']) {
+                    ⚠️ Enter a valid 10-digit Indian mobile number
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Service Type -->
+            <div class="form-group">
+              <label for="serviceType">Service Type <span class="required">*</span></label>
+              <select id="serviceType" class="form-control" formControlName="serviceType">
+                <option value="">-- Select a Service --</option>
+                @if (provider(); as p) {
+                  @for (service of p.servicesOffered; track service.name) {
+                    <option [value]="service.name">{{ service.name }} — ₹{{ service.price }}</option>
+                  }
+                } @else {
+                  <option value="Electrician Service">Electrician Service</option>
+                  <option value="Plumbing Service">Plumbing Service</option>
+                  <option value="Carpenter Service">Carpenter Service</option>
+                  <option value="AC Repair Service">AC Repair Service</option>
+                  <option value="Cleaning Service">Cleaning Service</option>
+                  <option value="Painting Service">Painting Service</option>
+                  <option value="Pest Control Service">Pest Control Service</option>
+                  <option value="Appliance Repair">Appliance Repair</option>
+                }
+              </select>
+              @if (f['serviceType'].touched && f['serviceType'].errors) {
+                <div class="error-message">
+                  ⚠️ Please select a service type
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="form-row">
+            <!-- Preferred Date -->
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date <span class="required">*</span></label>
+              <input
+                type="date"
+                id="preferredDate"
+                class="form-control"
+                formControlName="preferredDate"
+              />
+              @if (f['preferredDate'].touched && f['preferredDate'].errors) {
+                <div class="error-message">
+                  @if (f['preferredDate'].errors['required']) {
+                    ⚠️ Please select a date
+                  } @else if (f['preferredDate'].errors['pastDate']) {
+                    ⚠️ Date must be today or in the future
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Preferred Time -->
+            <div class="form-group">
+              <label for="preferredTime">Preferred Time Slot <span class="required">*</span></label>
+              <select id="preferredTime" class="form-control" formControlName="preferredTime">
+                <option value="">-- Select Time Slot --</option>
+                @for (slot of timeSlots; track slot) {
+                  <option [value]="slot">{{ slot }}</option>
+                }
+              </select>
+              @if (f['preferredTime'].touched && f['preferredTime'].errors) {
+                <div class="error-message">
+                  ⚠️ Please select a time slot
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label for="address">Full Address <span class="required">*</span></label>
+            <textarea
+              id="address"
+              class="form-control"
+              formControlName="address"
+              rows="3"
+              placeholder="Enter your complete address including house/flat number, street, area, city"
+            ></textarea>
+            @if (f['address'].touched && f['address'].errors) {
+              <div class="error-message">
+                @if (f['address'].errors['required']) {
+                  ⚠️ Address is required
+                } @else if (f['address'].errors['minlength']) {
+                  ⚠️ Address must be at least 10 characters
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-row">
+            <!-- Pincode -->
+            <div class="form-group">
+              <label for="pincode">Pincode <span class="required">*</span></label>
+              <input
+                type="text"
+                id="pincode"
+                class="form-control"
+                formControlName="pincode"
+                placeholder="380015"
+              />
+              @if (f['pincode'].touched && f['pincode'].errors) {
+                <div class="error-message">
+                  @if (f['pincode'].errors['required']) {
+                    ⚠️ Pincode is required
+                  } @else if (f['pincode'].errors['pattern']) {
+                    ⚠️ Enter a valid 6-digit pincode
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-group"></div>
+          </div>
+
+          <!-- Additional Notes -->
+          <div class="form-group">
+            <label for="notes">Additional Notes <span class="optional">(Optional)</span></label>
+            <textarea
+              id="notes"
+              class="form-control"
+              formControlName="notes"
+              rows="3"
+              placeholder="Any special instructions or details for the service provider..."
+            ></textarea>
+            @if (f['notes'].errors?.['maxlength']) {
+              <div class="error-message">
+                ⚠️ Notes cannot exceed 500 characters
+              </div>
+            }
+            <div class="char-count">
+              {{ bookingForm.value.notes?.length || 0 }}/500 characters
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn btn-primary btn-lg submit-btn"
+              [disabled]="bookingForm.invalid && submitted()"
+            >
+              📅 Confirm Booking
+            </button>
+            <a routerLink="/services" class="btn btn-secondary btn-lg">Cancel</a>
+          </div>
+
+          @if (submitted() && bookingForm.invalid) {
+            <div class="form-error-summary">
+              ⚠️ Please fix the errors above before submitting the form.
+            </div>
+          }
+        </form>
+      </div>
+    }
+  </div>
+</div>

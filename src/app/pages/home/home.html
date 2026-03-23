@@ -1,0 +1,147 @@
+<div class="page">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge">🏆 #1 Home Services Platform</span>
+        <h1>Book Trusted <span class="highlight">Home Services</span> Instantly</h1>
+        <p>From electricians to plumbers, carpenters to painters — find verified professionals for every home need. Quick booking, guaranteed quality.</p>
+        <div class="hero-actions">
+          <a routerLink="/services" class="btn btn-primary btn-lg">Explore Services</a>
+          <a routerLink="/register" class="btn btn-outline btn-lg">Join Now — It's Free</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span>✅</span> Verified Pros
+          </div>
+          <div class="trust-item">
+            <span>💰</span> Best Pricing
+          </div>
+          <div class="trust-item">
+            <span>🛡️</span> Service Warranty
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card card-1">
+          <span class="card-icon">⚡</span>
+          <span>Electrician</span>
+          <span class="card-time">30 min away</span>
+        </div>
+        <div class="hero-card card-2">
+          <span class="card-icon">🔧</span>
+          <span>Plumber</span>
+          <span class="card-time">15 min away</span>
+        </div>
+        <div class="hero-card card-3">
+          <span class="card-icon">❄️</span>
+          <span>AC Repair</span>
+          <span class="card-time">45 min away</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <span class="stat-icon">{{ stat.icon }}</span>
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Choose from a wide range of home services handled by verified professionals</p>
+      </div>
+      <div class="categories-grid">
+        @for (cat of categories(); track cat.id) {
+          <a [routerLink]="['/services']" [queryParams]="{category: cat.id}" class="category-card card">
+            <div class="category-icon">{{ cat.icon }}</div>
+            <h4>{{ cat.name }}</h4>
+            <p>{{ cat.description }}</p>
+            <span class="category-arrow">→</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section how-it-works">
+    <div class="container">
+      <div class="section-title">
+        <h2>How It Works</h2>
+        <p>Book a service in just 3 simple steps</p>
+      </div>
+      <div class="steps-grid">
+        @for (step of steps; track step.title; let i = $index) {
+          <div class="step-card">
+            <div class="step-number">{{ i + 1 }}</div>
+            <div class="step-icon">{{ step.icon }}</div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Providers -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Top Rated Professionals</h2>
+        <p>Our highest-rated service providers trusted by thousands</p>
+      </div>
+      <div class="providers-grid">
+        @for (provider of featuredProviders(); track provider.id) {
+          <a [routerLink]="['/provider', provider.id]" class="provider-card card">
+            <div class="provider-image">
+              <img [src]="provider.image" [alt]="provider.name" />
+              <span class="provider-badge badge badge-primary">{{ provider.categoryName }}</span>
+            </div>
+            <div class="provider-info">
+              <h4>{{ provider.name }}</h4>
+              <div class="provider-meta">
+                <div class="stars">
+                  @for (star of getStars(provider.rating); track $index) {
+                    <span>{{ star }}</span>
+                  }
+                </div>
+                <span class="rating-text">{{ provider.rating }} ({{ provider.reviewsCount }})</span>
+              </div>
+              <p class="provider-location">📍 {{ provider.location }}</p>
+              <p class="provider-exp">💼 {{ provider.experience }} years experience</p>
+              <div class="provider-price">{{ provider.priceRange }}</div>
+            </div>
+          </a>
+        }
+      </div>
+      <div class="view-all-container">
+        <a routerLink="/services" class="btn btn-secondary">View All Providers →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container cta-content">
+      <h2>Ready to Book a Service?</h2>
+      <p>Join thousands of happy customers who trust FixItNow for their home service needs.</p>
+      <div class="cta-actions">
+        <a routerLink="/services" class="btn btn-primary btn-lg">Book a Service Now</a>
+        <a routerLink="/contact" class="btn btn-outline btn-lg">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</div>

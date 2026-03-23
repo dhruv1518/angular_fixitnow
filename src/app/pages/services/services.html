@@ -1,0 +1,105 @@
+<div class="page">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Browse Services</h1>
+      <p>Find the perfect professional for your home service needs</p>
+    </div>
+  </section>
+
+  <div class="container services-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+      <div class="filter-section">
+        <h4>🔍 Search</h4>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search providers..."
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          id="searchProviders"
+        />
+      </div>
+
+      <div class="filter-section">
+        <h4>📂 Category</h4>
+        <div class="filter-chips">
+          <button
+            class="chip"
+            [class.active]="selectedCategory() === 'all'"
+            (click)="onCategoryFilter('all')"
+          >All</button>
+          @for (cat of categories(); track cat.id) {
+            <button
+              class="chip"
+              [class.active]="selectedCategory() === cat.id"
+              (click)="onCategoryFilter(cat.id)"
+            >{{ cat.icon }} {{ cat.name }}</button>
+          }
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>⭐ Rating</h4>
+        <div class="filter-chips">
+          @for (r of [4, 3]; track r) {
+            <button
+              class="chip"
+              [class.active]="selectedRating() === r"
+              (click)="onRatingFilter(r)"
+            >{{ r }}+ Stars</button>
+          }
+        </div>
+      </div>
+
+      <button class="btn btn-sm btn-secondary clear-btn" (click)="clearFilters()">Clear All Filters</button>
+    </aside>
+
+    <!-- Results -->
+    <main class="results">
+      <div class="results-header">
+        <p class="results-count">{{ filteredProviders().length }} providers found</p>
+      </div>
+
+      <div class="providers-grid">
+        @for (provider of filteredProviders(); track provider.id) {
+          <a [routerLink]="['/provider', provider.id]" class="provider-card card">
+            <div class="provider-image">
+              <img [src]="provider.image" [alt]="provider.name" />
+              <span class="provider-category badge badge-primary">{{ provider.categoryName }}</span>
+              @if (!provider.available) {
+                <span class="unavailable-badge badge badge-danger">Unavailable</span>
+              }
+            </div>
+            <div class="provider-info">
+              <h4>{{ provider.name }}</h4>
+              <div class="provider-rating">
+                <div class="stars">
+                  @for (star of getStars(provider.rating); track $index) {
+                    <span>{{ star }}</span>
+                  }
+                </div>
+                <span class="rating-value">{{ provider.rating }}</span>
+                <span class="review-count">({{ provider.reviewsCount }} reviews)</span>
+              </div>
+              <p class="provider-location">📍 {{ provider.location }}</p>
+              <p class="provider-experience">💼 {{ provider.experience }} yrs experience</p>
+              <div class="provider-footer">
+                <span class="price-range">{{ provider.priceRange }}</span>
+                <span class="view-btn">View Details →</span>
+              </div>
+            </div>
+          </a>
+        } @empty {
+          <div class="no-results">
+            <span class="no-results-icon">🔍</span>
+            <h3>No providers found</h3>
+            <p>Try adjusting your filters or search query</p>
+            <button class="btn btn-primary" (click)="clearFilters()">Clear Filters</button>
+          </div>
+        }
+      </div>
+    </main>
+  </div>
+</div>

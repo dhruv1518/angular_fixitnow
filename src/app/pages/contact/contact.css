@@ -1,0 +1,157 @@
+.page-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  padding: 48px 0;
+  text-align: center;
+  color: var(--text-white);
+}
+
+.page-header h1 {
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #b8bfce;
+}
+
+.contact-container {
+  padding: 40px 24px 64px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar */
+.contact-info-sidebar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-radius: var(--radius-md);
+  padding: 40px 32px;
+  color: var(--text-white);
+}
+
+.contact-info-sidebar h3 {
+  color: var(--text-white);
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.contact-info-sidebar > p {
+  color: #b8bfce;
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.contact-info-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.info-icon {
+  font-size: 1.3rem;
+  margin-top: 2px;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+
+.map-placeholder {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.map-image {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.map-image span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.map-image p {
+  font-size: 0.85rem;
+  color: #b8bfce;
+}
+
+/* Form */
+.contact-form {
+  padding: 40px;
+}
+
+.contact-form h3 {
+  font-size: 1.3rem;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.required {
+  color: var(--danger);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Success Card */
+.success-card {
+  padding: 64px 40px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.success-card h2 {
+  margin-bottom: 12px;
+  color: var(--success);
+}
+
+.success-card p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: 24px;
+  }
+}

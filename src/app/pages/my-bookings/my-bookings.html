@@ -1,0 +1,87 @@
+<div class="page">
+  <section class="page-header">
+    <div class="container">
+      <h1>My Bookings</h1>
+      <p>Track and manage all your service bookings</p>
+    </div>
+  </section>
+
+  <div class="container bookings-container">
+    @if (!auth.isLoggedIn()) {
+      <div class="login-prompt card animate-fade-in-up">
+        <span class="prompt-icon">🔐</span>
+        <h3>Please Login First</h3>
+        <p>You need to be logged in to view your bookings.</p>
+        <a routerLink="/login" class="btn btn-primary">Login to Continue</a>
+      </div>
+    } @else {
+      @if (bookings().length === 0) {
+        <div class="empty-state card animate-fade-in-up">
+          <span class="empty-icon">📋</span>
+          <h3>No Bookings Yet</h3>
+          <p>You haven't booked any services yet. Explore our services and book your first one!</p>
+          <a routerLink="/services" class="btn btn-primary">Browse Services</a>
+        </div>
+      } @else {
+        <div class="bookings-grid">
+          @for (booking of bookings(); track booking.id) {
+            <div class="booking-card card">
+              <div class="booking-header">
+                <div class="booking-provider">
+                  <img [src]="booking.providerImage" [alt]="booking.providerName" class="booking-avatar" />
+                  <div>
+                    <h4>{{ booking.providerName }}</h4>
+                    <span class="booking-category">{{ booking.categoryName }}</span>
+                  </div>
+                </div>
+                <span class="badge" [class]="getStatusClass(booking.status)">{{ booking.status }}</span>
+              </div>
+
+              <div class="booking-details">
+                <div class="detail-item">
+                  <span class="detail-icon">🛠️</span>
+                  <div>
+                    <span class="detail-label">Service</span>
+                    <span class="detail-value">{{ booking.serviceName }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">📅</span>
+                  <div>
+                    <span class="detail-label">Date</span>
+                    <span class="detail-value">{{ booking.date }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">🕐</span>
+                  <div>
+                    <span class="detail-label">Time</span>
+                    <span class="detail-value">{{ booking.time }}</span>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-icon">📍</span>
+                  <div>
+                    <span class="detail-label">Address</span>
+                    <span class="detail-value">{{ booking.address }}</span>
+                  </div>
+                </div>
+              </div>
+
+              @if (booking.notes) {
+                <div class="booking-notes">
+                  <span class="detail-label">Notes:</span> {{ booking.notes }}
+                </div>
+              }
+
+              <div class="booking-footer">
+                <span class="booking-price">₹{{ booking.totalPrice }}</span>
+                <a [routerLink]="['/provider', booking.providerId]" class="btn btn-sm btn-secondary">View Provider</a>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

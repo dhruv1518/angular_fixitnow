@@ -1,0 +1,54 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo">
+          <span class="logo-icon">🔧</span>
+          <span class="logo-text">FixIt<span class="accent">Now</span></span>
+        </a>
+        <p>Your trusted platform for booking reliable home services. From electricians to plumbers, we connect you with verified professionals.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">💼</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/services">Browse Services</a></li>
+          <li><a routerLink="/my-bookings">My Bookings</a></li>
+          <li><a routerLink="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a routerLink="/services" [queryParams]="{category: 'electrician'}">Electrician</a></li>
+          <li><a routerLink="/services" [queryParams]="{category: 'plumber'}">Plumber</a></li>
+          <li><a routerLink="/services" [queryParams]="{category: 'carpenter'}">Carpenter</a></li>
+          <li><a routerLink="/services" [queryParams]="{category: 'ac-repair'}">AC Repair</a></li>
+          <li><a routerLink="/services" [queryParams]="{category: 'cleaning'}">Cleaning</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Contact Info</h4>
+        <ul class="contact-info">
+          <li>📍 CEC, Landran, Mohali, Punjab</li>
+          <li>📞 +91 98765 43210</li>
+          <li>✉️ support&#64;fixitnow.com</li>
+          <li>🕐 Mon-Sat: 8AM - 9PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 FixItNow. All rights reserved. | Built with Angular</p>
+    </div>
+  </div>
+</footer>

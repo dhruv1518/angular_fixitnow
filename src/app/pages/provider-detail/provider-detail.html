@@ -1,0 +1,104 @@
+<div class="page">
+  @if (notFound()) {
+    <div class="container not-found-section">
+      <span class="not-found-icon">🔍</span>
+      <h2>Provider Not Found</h2>
+      <p>The service provider you're looking for doesn't exist.</p>
+      <a routerLink="/services" class="btn btn-primary">Browse All Services</a>
+    </div>
+  } @else if (provider(); as p) {
+    <!-- Provider Header -->
+    <section class="provider-header">
+      <div class="container header-content">
+        <div class="header-left">
+          <img [src]="p.image" [alt]="p.name" class="provider-avatar" />
+        </div>
+        <div class="header-right">
+          <span class="badge badge-primary">{{ p.categoryName }}</span>
+          <h1>{{ p.name }}</h1>
+          <div class="header-meta">
+            <div class="stars-large">
+              @for (star of getStars(p.rating); track $index) {
+                <span>{{ star }}</span>
+              }
+              <span class="rating-value">{{ p.rating }} ({{ p.reviewsCount }} reviews)</span>
+            </div>
+          </div>
+          <div class="header-details">
+            <span>📍 {{ p.location }}</span>
+            <span>💼 {{ p.experience }} years experience</span>
+            <span>📞 +91 {{ p.phone }}</span>
+          </div>
+          <p class="provider-desc">{{ p.description }}</p>
+          <div class="header-actions">
+            <a [routerLink]="['/book-service']" [queryParams]="{providerId: p.id}" class="btn btn-primary btn-lg">
+              📅 Book Now
+            </a>
+            @if (!p.available) {
+              <span class="badge badge-danger">Currently Unavailable</span>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Offered -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-heading">Services Offered</h2>
+        <div class="services-table-wrapper">
+          <table class="services-table">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Duration</th>
+                <th>Price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (service of p.servicesOffered; track service.name) {
+                <tr>
+                  <td class="service-name">{{ service.name }}</td>
+                  <td><span class="badge badge-info">{{ service.duration }}</span></td>
+                  <td class="service-price">₹{{ service.price }}</td>
+                  <td>
+                    <a [routerLink]="['/book-service']" [queryParams]="{providerId: p.id, service: service.name}" class="btn btn-sm btn-primary">
+                      Book
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section reviews-section">
+      <div class="container">
+        <h2 class="section-heading">Customer Reviews</h2>
+        <div class="reviews-grid">
+          @for (review of p.reviews; track review.id) {
+            <div class="review-card card">
+              <div class="review-header">
+                <div class="reviewer-avatar">{{ review.userName.charAt(0) }}</div>
+                <div class="reviewer-info">
+                  <h4>{{ review.userName }}</h4>
+                  <span class="review-date">{{ review.date }}</span>
+                </div>
+                <div class="review-rating stars">
+                  @for (star of getStars(review.rating); track $index) {
+                    <span>{{ star }}</span>
+                  }
+                </div>
+              </div>
+              <p class="review-comment">{{ review.comment }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+</div>
